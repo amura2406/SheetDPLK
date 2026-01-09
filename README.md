@@ -28,11 +28,11 @@ Automated Google Apps Script (GAS) that logs into the AIA Financial portal, navi
      - `SHEET_ID`: The ID of your Google Sheet (found in the URL).
 
 3. **Execution**:
-   - Run the `main` function from `Main.gs`.
+   - Run the `runAiaDplkSync` function from `Main.gs`.
    - Grant the necessary permissions for `UrlFetchApp` and Google Sheets access.
 
 4. **Automation**:
-   - Set up a time-driven trigger (Clock icon in Apps Script) to run `main` daily or weekly.
+   - Set up a time-driven trigger (Clock icon in Apps Script) to run `runAiaDplkSync` daily or weekly.
 
 ## Project Structure
 

@@ -3,7 +3,7 @@
  * Entry point for the AIA Pension Fund Tracker.
  */
 
-function main() {
+function runAiaDplkSync() {
   // CONFIGURATION
   // Store these in Project Properties for security
   var username = PropertiesService.getScriptProperties().getProperty('AIA_USERNAME') || 'YOUR_USERNAME';
