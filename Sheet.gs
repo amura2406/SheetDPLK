@@ -20,49 +20,29 @@ function appendToSheet(data) {
       'Total Unit (Emp)',
       'Total Unit (Coy)',
       'Unit Price',
-      'Total Balance (Rp)'
+      'Total Balance (Rp)',
+      'Last Updated'
     ]);
     sheet.setFrozenRows(1);
   }
 
-  // Load existing data to check for duplicates
-  var existingData = sheet.getDataRange().getValues();
-  existingData.shift(); // Remove header row
+  var now = new Date();
+  var timestamp = Utilities.formatDate(now, ss.getSpreadsheetTimeZone() || "GMT+7", "yyyy-MM-dd HH:mm:ss");
 
-  // Create a lookup map for existing records: "Date|FundName" -> rowIndex (1-based)
-  var existingKeys = {};
-  existingData.forEach(function (row, index) {
-    if (!row[0] || !row[1]) return;
-
-    // Normalize date for comparison. Sheets often returns internal Date objects.
-    var dateKey = row[0] instanceof Date
-      ? Utilities.formatDate(row[0], ss.getSpreadsheetTimeZone(), "dd MMM yyyy")
-      : row[0].toString().trim();
-
-    var key = (dateKey + '|' + row[1].toString().trim()).toLowerCase();
-    existingKeys[key] = index + 2; // +1 for header removal, +1 for 1-based index
-  });
-
-  data.forEach(function (item) {
-    var rowValues = [
+  var rows = data.map(function (item) {
+    return [
       item.date,
       item.fundName,
       item.unitEmp,
       item.unitCoy,
       item.priceEmp,
-      item.totalBalance
+      item.totalBalance,
+      timestamp
     ];
-
-    var newKey = (item.date.toString().trim() + '|' + item.fundName.toString().trim()).toLowerCase();
-
-    if (existingKeys[newKey]) {
-      // Update existing row
-      sheet.getRange(existingKeys[newKey], 1, 1, rowValues.length).setValues([rowValues]);
-      console.log('Updated existing record: ' + newKey);
-    } else {
-      // Append new row
-      sheet.appendRow(rowValues);
-      console.log('Added new record: ' + newKey);
-    }
   });
+
+  if (rows.length > 0) {
+    sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
+    console.log('Appended ' + rows.length + ' records with timestamp: ' + timestamp);
+  }
 }
