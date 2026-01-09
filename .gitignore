@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+
+# Debug/Research files
+*.html
+*.pdf
+*.txt
+*.sh
+*.py
+cookies.txt
+
+# Obsolete scrapers
+BrowserScraper.gs
